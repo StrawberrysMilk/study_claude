@@ -1,0 +1,68 @@
+{
+  "name": "study-claude",
+  "version": "0.1.0",
+  "description": "A Node.js + TypeScript CLI and library starter.",
+  "type": "module",
+  "bin": {
+    "study-claude": "./dist/cli.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.mts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "dev": "tsx src/cli.ts",
+    "build": "tsdown",
+    "start": "node dist/cli.mjs",
+    "test": "vitest",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier . --write",
+    "format:check": "prettier . --check",
+    "prepublishOnly": "pnpm build",
+    "s01": "tsx src/sessions/s01-agent-loop.ts",
+    "s02": "tsx src/sessions/s02-agent-loop.ts",
+    "s03": "tsx src/sessions/s03-agent-loop.ts"
+  },
+  "keywords": [
+    "node",
+    "typescript",
+    "cli",
+    "library"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "picocolors": "^1.1.1"
+  },
+  "devDependencies": {
+    "@antfu/eslint-config": "^6.2.0",
+    "@anthropic-ai/sdk": "^0.98.0",
+    "@types/node": "^25.6.0",
+    "@typescript/native-preview": "7.0.0-dev.20260517.1",
+    "cac": "^7.0.0",
+    "dotenv": "^17.4.2",
+    "eslint": "^10.2.1",
+    "eslint-plugin-format": "^1.0.2",
+    "tsdown": "^0.22.0",
+    "tsx": "^4.22.3",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.5"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  },
+  "packageManager": "pnpm@11.1.2"
+}

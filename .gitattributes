@@ -1,0 +1,5 @@
+* text=auto eol=lf
+
+# 二进制文件不做换行转换
+*.png binary
+*.zip binary
